@@ -12,11 +12,11 @@ import { contact as d, site } from '@/data/websiteData';
 const field = 'w-full rounded-xl border border-line bg-ivory px-4 py-3 sm:py-3.5 text-base text-forest placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold';
 
 // After a successful send: thank-you card stays this long, then the form comes back (empty, ready again).
-const SUCCESS_MS = 3000;
+const SUCCESS_MS = 4500;
 // The small popup message at the top stays a little longer so it can be read after the form is back.
-const TOAST_MS = 4000;
+const TOAST_MS = 5000;
 
-// Same-origin path. next.config.js forwards it to the backend (POST {API}/api/website-enquiries),
+// Same-origin path. next.config.js forwards it to the backend (POST {API_BASE}/website-enquiries),
 // so the browser never talks to another domain directly (no CORS problem).
 const ENQUIRY_API = '/api/website-enquiries';
 
@@ -26,6 +26,10 @@ function normalizeMobile(value) {
   if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
   else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
   return digits;
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function statusMessage(status) {
@@ -67,7 +71,7 @@ function SuccessToast({ onClose }) {
 }
 
 // Thank-you card shown on top of the form (same size, so the page does not jump).
-function ThankYou({ message, ms }) {
+function ThankYou({ message, ms, onReset }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     const r = requestAnimationFrame(() => setOn(true));
@@ -87,6 +91,13 @@ function ThankYou({ message, ms }) {
       <p className={`mt-3 max-w-xs text-base leading-relaxed text-muted transition-all delay-200 duration-500 ${on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
         {message}
       </p>
+      <button
+        type="button"
+        onClick={onReset}
+        className="mt-5 text-sm font-medium text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-gold-dark"
+      >
+        Send another enquiry
+      </button>
       {/* thin gold bar = time left before the form returns */}
       <div className="absolute inset-x-0 bottom-0 h-1.5 bg-forest/10">
         <div className="h-full bg-gold transition-[width] ease-linear" style={{ width: on ? '100%' : '0%', transitionDuration: `${ms}ms` }} />
@@ -116,6 +127,10 @@ export default function ContactSection() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  function clearError() {
+    if (error) setError('');
+  }
+
   async function onSubmit(e) {
     e.preventDefault();
     if (sending) return;
@@ -129,6 +144,7 @@ export default function ContactSection() {
 
     if (!name) return setError('Please enter your full name.');
     if (!/^\d{10}$/.test(mobile)) return setError('Please enter a valid 10-digit mobile number.');
+    if (mail && !isValidEmail(mail)) return setError('Please enter a valid email address.');
 
     // Body keys exactly as the API expects: full_name, mobile_number, email_address, message
     const payload = { full_name: name, mobile_number: mobile };
@@ -183,20 +199,24 @@ export default function ContactSection() {
         <FadeIn delay={150} className="min-w-0">
           <div className="relative rounded-3xl bg-white p-6 sm:p-8 md:p-10 text-forest shadow-lift">
             <form onSubmit={onSubmit} noValidate aria-hidden={sent} className={`grid gap-4 ${sent ? 'invisible' : ''}`}>
-              <input className={field} name="name" required aria-label="Full name" placeholder="Full name" />
-              <input className={field} name="mobile" type="tel" inputMode="tel" autoComplete="tel" required aria-label="Mobile number" placeholder="Mobile number" />
-              <input className={field} name="email" type="email" aria-label="Email address" placeholder="Email address" />
-              <textarea className={field} name="message" rows={4} aria-label="Message" placeholder="Tell us about your network" />
-              {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
+              <input className={field} name="name" required aria-label="Full name" placeholder="Full name" onChange={clearError} />
+              <input className={field} name="mobile" type="tel" inputMode="tel" autoComplete="tel" required aria-label="Mobile number" placeholder="Mobile number" onChange={clearError} />
+              <input className={field} name="email" type="email" aria-label="Email address" placeholder="Email address" onChange={clearError} />
+              <textarea className={field} name="message" rows={4} aria-label="Message" placeholder="Tell us about your network" onChange={clearError} />
+              {error && (
+                <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
+                  {error}
+                </p>
+              )}
               <Button type="submit" variant="dark" className="w-fit disabled:cursor-not-allowed disabled:opacity-60" disabled={sending}>
                 <Send size={18} />{sending ? 'Sending…' : 'Send my details'}
               </Button>
             </form>
-            {sent && <ThankYou message={d.success} ms={SUCCESS_MS} />}
+            {sent && <ThankYou message={d.success} ms={SUCCESS_MS} onReset={() => setSent(false)} />}
           </div>
         </FadeIn>
       </div>
-    {toast > 0 && <SuccessToast onClose={() => setToast(0)} />}
+      {toast > 0 && <SuccessToast onClose={() => setToast(0)} />}
     </Section>
   );
 }
