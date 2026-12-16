@@ -71,7 +71,7 @@ function screens(go) {
           <p className="mx-1 mb-2 mt-3.5 text-sm font-semibold">Your dashboard</p>
           <div className="grid grid-cols-2 gap-2">
             <Tile icon={Award} gold v="7" l="My Points" s="Verified site visits" onClick={() => go('points')} />
-            <Tile icon={Wallet} v="Pending" l="My Commission" s="Eligible bookings" onClick={() => go('comm')} />
+            <Tile icon={Wallet} v="Pending" l="My Referral Bonus" s="Eligible bookings" onClick={() => go('comm')} />
             <Tile icon={Users} v="3" l="Leads for Me" s="Offered to you" onClick={() => go('leads')} />
             <Tile icon={Bell} gold v="3" l="Notifications" s="New updates" onClick={() => go('notes')} />
           </div>
@@ -113,7 +113,7 @@ function screens(go) {
     ),
     comm: (
       <>
-        <Head sub="Eligible bookings" title="My Commission" go={go} />
+        <Head sub="Eligible bookings" title="My Referral Bonus" go={go} />
         <Body>
           <div className="mb-3 grid grid-cols-2 gap-2 text-center">
             {[['3', 'Eligible bookings'], ['1', 'Paid']].map(([v, l]) => (<div key={l} className="rounded-xl bg-ivory p-2.5"><b className="block text-lg font-semibold">{v}</b><span className="text-[10.5px] text-muted">{l}</span></div>))}
@@ -121,7 +121,7 @@ function screens(go) {
           <Item end={<Fixed />}><Name>Rahul S. · Booking</Name><Sub>Angel Residency · 08 Nov</Sub><Chip t="o">Approved</Chip></Item>
           <Item end={<Fixed />}><Name>Sunita M. · Booking</Name><Sub>Angel Residency · 21 Oct</Sub><Chip t="f">Paid</Chip></Item>
           <Item end={<Fixed />}><Name>Neha K. · Booking</Name><Sub>Angel Residency · 14 Nov</Sub><Chip t="n">Pending Eligibility</Chip></Item>
-          <p className="mx-1 mt-2.5 text-[10.5px] leading-snug text-muted">Commission is a fixed amount set by Angel Partner. Not every lead qualifies automatically; our team confirms eligibility.</p>
+          <p className="mx-1 mt-2.5 text-[10.5px] leading-snug text-muted">Referral Bonus is a fixed amount set by Angel Partner. Not every lead qualifies automatically; our team confirms eligibility.</p>
         </Body>
       </>
     ),
@@ -143,7 +143,7 @@ function screens(go) {
           <Item lead={<IconBox icon={Award} gold />}><Name>Point credited</Name><Sub>1 point added for Rahul S.’s verified visit</Sub></Item>
           <Item lead={<IconBox icon={Check} />}><Name>Reference accepted</Name><Sub>Neha K. is now with our sales team</Sub></Item>
           <Item lead={<IconBox icon={CalendarDays} />}><Name>Site visit scheduled</Name><Sub>Deepak M. · Saturday, 11:00 AM</Sub></Item>
-          <Item lead={<IconBox icon={Wallet} gold />}><Name>Commission updated</Name><Sub>Rahul S.’s booking is now Approved</Sub></Item>
+          <Item lead={<IconBox icon={Wallet} gold />}><Name>Referral Bonus updated</Name><Sub>Rahul S.’s booking is now Approved</Sub></Item>
           <Item lead={<IconBox icon={Megaphone} />}><Name>Announcement</Name><Sub>A message from the Angel Partner team</Sub></Item>
         </Body>
       </>
@@ -151,7 +151,7 @@ function screens(go) {
   };
 }
 
-const nav = [['home', Home, 'Home'], ['refs', FileText, 'References'], ['points', Award, 'Points'], ['comm', Wallet, 'Commission'], ['leads', Users, 'Leads']];
+const nav = [['home', Home, 'Home'], ['refs', FileText, 'References'], ['points', Award, 'Points'], ['comm', Wallet, 'Referral Bonus'], ['leads', Users, 'Leads']];
 
 export default function PhoneMock({ view = 'home', onChange = () => {}, className = '' }) {
   const screen = screens(onChange)[view];
@@ -177,7 +177,7 @@ export default function PhoneMock({ view = 'home', onChange = () => {}, classNam
             {nav.map(([id, Icon, label]) => {
               const on = view === id;
               return (
-                <button key={id} type="button" onClick={() => onChange(id)} aria-current={on ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 rounded-lg text-[9px] outline-none focus-visible:ring-2 focus-visible:ring-gold ${on ? 'font-semibold text-forest' : 'text-muted'}`}>
+                <button key={id} type="button" onClick={() => onChange(id)} aria-current={on ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 rounded-lg text-[9px] leading-[1.1] text-center outline-none focus-visible:ring-2 focus-visible:ring-gold ${on ? 'font-semibold text-forest' : 'text-muted'}`}>
                   <span className={`flex h-[26px] w-10 items-center justify-center rounded-full transition-colors duration-300 ${on ? 'bg-gold/30' : ''}`}><Icon size={16} /></span>{label}
                 </button>
               );
