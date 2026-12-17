@@ -16,7 +16,7 @@ const inputWrap =
 const inputCls =
   'w-full bg-transparent text-sm sm:text-base text-forest placeholder:text-muted/65 focus:outline-none';
 const labelCls =
-  'mb-2 block text-xs font-semibold uppercase tracking-[0.08em] text-forest';
+'mb-2 block text-xs font-semibold uppercase tracking-[0.08em] text-forest';
 
 function normalizePhone(value) {
   let digits = String(value || '').replace(/\D/g, '');
