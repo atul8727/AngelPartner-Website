@@ -31,6 +31,7 @@ export default function Footer() {
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/privacy-policy" className="transition-colors hover:text-gold">Privacy Policy</Link></li>
             <li><Link href="/terms-and-conditions" className="transition-colors hover:text-gold">Terms &amp; Conditions</Link></li>
+            <li><Link href="/delete-account" className="transition-colors hover:text-gold">Delete Your Account</Link></li>
           </ul>
         </div>
         <div>
@@ -48,6 +49,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link href="/privacy-policy" className="transition-colors hover:text-gold">Privacy Policy</Link>
           <Link href="/terms-and-conditions" className="transition-colors hover:text-gold">Terms &amp; Conditions</Link>
+          <Link href="/delete-account" className="transition-colors hover:text-gold">Delete Your Account</Link>
           <a href="#top" className="transition-colors hover:text-gold">Back to top</a>
         </div>
       </Container>

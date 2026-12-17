@@ -8,5 +8,6 @@ export default function sitemap() {
     { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}/terms-and-conditions`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${base}/delete-account`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
   ];
 }
