@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Calendar, ShieldCheck, FileText } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import { formatLegalHtml } from '@/lib/formatLegalHtml';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -21,17 +22,17 @@ export default function LegalPageContent({
   icon = 'privacy',
 }) {
   const title = pageData?.title || fallbackTitle;
-  const html = pageData?.content || fallbackHtml;
+  const formattedHtml = formatLegalHtml(pageData?.content || fallbackHtml);
   const updated = formatDate(pageData?.updated_at);
   const Icon = icon === 'terms' ? FileText : ShieldCheck;
 
   return (
     <div className="min-h-screen bg-ivory">
-      <section className="bg-forest pb-16 pt-32 text-white md:pb-20 md:pt-40">
+      <section className="bg-forest pb-14 pt-28 text-white md:pb-16 md:pt-36">
         <Container>
           <Link
             href="/"
-            className="mb-8 inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-gold"
+            className="mb-6 inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-gold"
           >
             <ArrowLeft size={16} />
             Back to Home
@@ -55,19 +56,25 @@ export default function LegalPageContent({
         </Container>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="py-12 md:py-16">
         <Container>
-          <div className="mx-auto max-w-4xl rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10 md:p-14">
+          <div className="w-full rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10 md:p-12 lg:px-16 lg:py-14">
             <div
               className="legal-prose"
-              dangerouslySetInnerHTML={{ __html: html }}
+              dangerouslySetInnerHTML={{ __html: formattedHtml }}
             />
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted">
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted">
               <div className="flex flex-wrap items-center gap-5">
-                <Link href="/privacy-policy" className="font-medium text-forest transition-colors hover:text-gold-dark">
+                <Link
+                  href="/privacy-policy"
+                  className={`font-medium transition-colors hover:text-gold-dark ${icon === 'privacy' ? 'text-gold-dark underline underline-offset-4' : 'text-forest'}`}
+                >
                   Privacy Policy
                 </Link>
-                <Link href="/terms-and-conditions" className="font-medium text-forest transition-colors hover:text-gold-dark">
+                <Link
+                  href="/terms-and-conditions"
+                  className={`font-medium transition-colors hover:text-gold-dark ${icon === 'terms' ? 'text-gold-dark underline underline-offset-4' : 'text-forest'}`}
+                >
                   Terms &amp; Conditions
                 </Link>
               </div>
