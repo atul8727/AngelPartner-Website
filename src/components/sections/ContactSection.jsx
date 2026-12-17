@@ -8,6 +8,7 @@ import ImageReveal from '@/components/ui/ImageReveal';
 import FadeIn from '@/components/ui/FadeIn';
 import Button from '@/components/ui/Button';
 import { contact as d, site } from '@/data/websiteData';
+import { submitWebsiteEnquiry } from '@/lib/api';
 
 const field = 'w-full rounded-xl border border-line bg-ivory px-4 py-3 sm:py-3.5 text-base text-forest placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold';
 
@@ -15,10 +16,6 @@ const field = 'w-full rounded-xl border border-line bg-ivory px-4 py-3 sm:py-3.5
 const SUCCESS_MS = 4500;
 // The small popup message at the top stays a little longer so it can be read after the form is back.
 const TOAST_MS = 5000;
-
-// Same-origin path. next.config.js forwards it to the backend (POST {API_BASE}/website-enquiries),
-// so the browser never talks to another domain directly (no CORS problem).
-const ENQUIRY_API = '/api/website-enquiries';
 
 // "07393931450", "+91 73939 31450", "917393931450" -> "7393931450"
 function normalizeMobile(value) {
@@ -154,28 +151,14 @@ export default function ContactSection() {
     setError('');
     setSending(true);
     try {
-      const res = await fetch(ENQUIRY_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      const { ok, status, data } = await submitWebsiteEnquiry(payload);
 
-      // Read as text first: if the server ever returns an HTML page, we show a clean message
-      // instead of "Unexpected token '<' ... is not valid JSON".
-      const raw = await res.text();
-      let json = null;
-      try {
-        json = raw ? JSON.parse(raw) : null;
-      } catch {
-        json = null;
-      }
-
-      if (res.ok && json?.success !== false) {
+      if (ok) {
         form.reset(); // clear every field
         setSent(true);
         setToast(Date.now());
       } else {
-        setError(json?.message || json?.error || statusMessage(res.status));
+        setError(data?.message || data?.error || statusMessage(status));
       }
     } catch {
       setError('Could not reach the server. Please check your internet connection and try again.');
